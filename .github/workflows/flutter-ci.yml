@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   analyze-and-test:
@@ -63,9 +63,27 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release
 
+      - name: Prepare named APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/diraa-shield-v1.0.0.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: diraa-shield-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/diraa-shield-v1.0.0.apk
           retention-days: 30
+
+      - name: Publish APK to GitHub Release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.0"
+          APK="build/app/outputs/flutter-apk/diraa-shield-v1.0.0.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" \
+              --title "دِرع | Diraa Shield v1.0.0" \
+              --notes "الإصدار التجريبي الأول من تطبيق **دِرع (Diraa Shield)** لمكافحة الفيروسات بواجهة عربية كاملة (RTL) مبني بـ Flutter."
+          fi
