@@ -1,5 +1,7 @@
 # دِرع | Diraa Shield 🛡️
 
+[![Flutter CI & Build APK](https://github.com/iliesBenharzallah-2022/antivirus-flutter-app/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/iliesBenharzallah-2022/antivirus-flutter-app/actions/workflows/flutter-ci.yml)
+
 تطبيق هاتف ذكي تجريبي لمكافحة الفيروسات بواجهة عربية كاملة (`RTL`) مبني باستخدام **Flutter** و **Material 3** (يعمل بوضع المحاكاة التفاعلية للعرض والتعلم).
 
 ## الميزات الرئيسية
